@@ -1,3 +1,6 @@
+# frozen_string_literal: true
+
+# Handles requests to catch Pokémon from a sequence of movements.
 class CatchPokemonsController < ApplicationController
   before_action :set_sequence, only: :create
 

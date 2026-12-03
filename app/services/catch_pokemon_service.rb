@@ -6,7 +6,7 @@ class CatchPokemonService
     @pokemon_caught = 1
     @x = 0
     @y = 0
-    @initial_coordinates = {x: @x, y: @y}
+    @initial_coordinates = { x: @x, y: @y }
   end
 
   def perform
@@ -14,7 +14,7 @@ class CatchPokemonService
 
     return { status: :invalid_sequence } unless allowed_directions?
 
-    return { status: :ok, pokemon_caught: @pokemon_caught, movements: movements } if execute_sequence
+    { status: :ok, pokemon_caught: @pokemon_caught, movements: movements } if execute_sequence
   end
 
   private
@@ -35,7 +35,7 @@ class CatchPokemonService
       when 'W' then @x += 1
       end
 
-      duplicate_coordinates? ? @pokemon_caught += 0 : @pokemon_caught += 1
+      @pokemon_caught += duplicate_coordinates? ? 0 : 1
 
       register_movement(direction, index)
     end
@@ -46,7 +46,7 @@ class CatchPokemonService
   end
 
   def duplicate_coordinates?
-    movements.any?{|m| m[:coordinates] == {x: @x, y: @y} }
+    movements.any? { |m| m[:coordinates] == { x: @x, y: @y } }
   end
 
   def register_movement(direction, index)
@@ -55,7 +55,7 @@ class CatchPokemonService
         position: index + 1,
         direction: direction,
         pokemon: @pokemon_caught,
-        coordinates: {x: @x, y: @y}
+        coordinates: { x: @x, y: @y }
       }
     )
   end
