@@ -24,7 +24,7 @@ gem 'importmap-rails'
 gem 'turbo-rails'
 
 # JSON
-gem "json", "~> 2.0"
+gem 'json', '~> 2.0'
 
 # Hotwire's modest JavaScript framework [https://stimulus.hotwired.dev]
 gem 'stimulus-rails'
